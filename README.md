@@ -316,8 +316,3 @@ Potential future improvements include:
 
 Python / Django / FastAPI / React Developer
 
-## License
-
-Add the appropriate license for this project.
-
-If this project is proprietary or based on client-owned software, do not add an open-source license without confirming that you have the right to do so.
