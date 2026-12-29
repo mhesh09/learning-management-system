@@ -9,9 +9,9 @@ A full-stack Learning Management System designed to manage educational content, 
 
    #### Super Admin User With AccessLimit
    ------------------------------------
-   Username : SuperAdminRam 
-   Email: superadmin_ram@gmail.com 
-   Password : zJ\0£(ipx845 
+   Username : SuperAdminRam <br>
+   Email: superadmin_ram@gmail.com <br>
+   Password : zJ\0£(ipx845 <br>
 
    ### School Admin:
    URL: https://instituteadminlms.bmahesh.com.np/login/
