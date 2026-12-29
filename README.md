@@ -18,7 +18,7 @@ A full-stack Learning Management System designed to manage educational content, 
 
    #### SchoolAdmin Credentials
    ---------------------------------
-   Email: schooladmin_sam@gmail.com 
+   Email: schooladmin_sam@gmail.com<br> 
    Password: oZPpKroBOMuGDqYz 
 
    ### School Teacher / School Leader
@@ -26,12 +26,12 @@ A full-stack Learning Management System designed to manage educational content, 
 
    #### School Teacher
    -----------------------
-   Email: test_teacher_001@gmail.com 
+   Email: test_teacher_001@gmail.com<br> 
    Password: i4qKx1hj9V9HSAW6 
 	
    ##### School Leader
    ---------------------
-   Email: school_leader_john@gmail.com 
+   Email: school_leader_john@gmail.com <br>
    Password : qIUbqwj6C4uScGCX 
 
 ## Overview

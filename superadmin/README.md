@@ -1,1 +1,1 @@
-# InspireAdmin
+# SuperAdmin
