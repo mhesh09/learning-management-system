@@ -1,0 +1,8 @@
+/* .quiz-a {
+  background: red;
+} */
+
+.quiz-a:active {
+  color: red;
+  font-weight: bold;
+}

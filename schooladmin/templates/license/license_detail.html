@@ -1,0 +1,85 @@
+{%extends 'base.html'%}
+{% block pagetitle %}License Detail {% endblock %}
+{% block home %} {% url 'license_list' %} {% endblock %}
+{% block title %}{{object.license_title}} {% endblock %}
+{% block content %}
+
+
+<div class="card">
+    <div class="card-header">
+        <div class="p-5">
+            <h2 class="">
+                {{object.license_title}} <br>
+            </h2>
+            <p>
+                Start Date : {{object.start_date}}<br>
+                End Date: {{object.end_date}} <br>
+                Status: {{object.license_status}} <br>
+                Code: {{object.license_code}}
+            </p>
+        </div>
+       
+    </div>
+
+    <div class="card-body pt-0">
+        <!--begin::Table container-->
+        <div class="table-responsive">
+            <!--begin::Table-->
+            <div id="kt_profile_overview_table_wrapper" class="dataTables_wrapper dt-bootstrap4 no-footer"><div class="table-responsive"><table id="kt_profile_overview_table" class="table table-row-bordered table-row-dashed gy-4 align-middle fw-bold dataTable no-footer">
+                <!--begin::Head-->
+                <thead class="fs-7 text-gray-400 text-uppercase">
+                    <tr>
+                      <th class="min-w-250px sorting" tabindex="0" aria-controls="kt_profile_overview_table" rowspan="1" colspan="1" aria-label="Manager: activate to sort column ascending" style="width: 412.734px;">Course</th>
+                      <th class="min-w-150px sorting" tabindex="0" aria-controls="kt_profile_overview_table" rowspan="1" colspan="1" aria-label="Date: activate to sort column ascending" style="width: 253.984px;">Number of Teachers</th>                    
+                      <th class="min-w-90px sorting" tabindex="0" aria-controls="kt_profile_overview_table" rowspan="1" colspan="1" aria-label="Amount: activate to sort column ascending" style="width: 154.93px;">Status</th>
+                      <th class="min-w-90px sorting" tabindex="0" aria-controls="kt_profile_overview_table" rowspan="1" colspan="1" aria-label="Amount: activate to sort column ascending" style="width: 154.93px;">Package Type</th>
+                   </tr>
+                </thead>
+                <!--end::Head-->
+ 
+                <!--begin::Body-->
+                <tbody class="fs-6">
+            {% for course in object.license_subject.all %}
+                {% if course.type == "subject" %}
+                    <tr class="odd">
+                            <td>
+                                <div class="d-flex flex-column justify-content-center">
+                                <a href="{% url 'license:licensecourse_detail' course.pk %}" class="fs-6 text-gray-800 text-hover-primary">{{course.subject}}</a>
+                            </div>
+                            </td>
+                            <td>{{course.number_of_teachers}}</td>                            
+                            <td>{{course.license_status}}</td>
+                            <td>{{course.type}}</td>
+                        </tr>
+                        {% endif %}
+
+                    {% if course.type == "bundle" %}
+                    <tr class="odd">
+                        <td>
+                            <div class="d-flex flex-column justify-content-center">
+                            <a href="{% url 'licensecourse_detail' course.pk %}" class="fs-6 text-gray-800 text-hover-primary">{{course.bundle}}</a>
+                        </div>
+                        </td>
+                        <td>{{course.number_of_teachers}}</td>
+                        <td>{{course.number_of_students}}</td>
+                        <td>{{course.license_status}}</td>
+                        <td>{{course.type}}</td>
+
+                    </tr>
+                        {% endif %}
+                    {% endfor %}
+                      </tbody>
+                <!--end::Body-->
+            </table>
+          </div>
+            <!--end::Table-->
+        </div>
+        <!--end::Table container-->                                      
+    </div>
+    <!--end::Card body-->
+ </div>
+</div>
+
+
+
+{%endblock%}

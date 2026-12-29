@@ -1,0 +1,13 @@
+<svg width="23" height="24" viewBox="0 0 23 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.0882 11.7344C22.0882 17.7018 17.2551 22.5386 11.2941 22.5386C5.33311 22.5386 0.5 17.7018 0.5 11.7344C0.5 5.76706 5.33311 0.930298 11.2941 0.930298C17.2551 0.930298 22.0882 5.76706 22.0882 11.7344Z" fill="white" stroke="#777575"/>
+<g filter="url(#filter0_f_648_2366)">
+<ellipse cx="11.2953" cy="11.7344" rx="6.08145" ry="6.08684" fill="#777575"/>
+</g>
+<defs>
+<filter id="filter0_f_648_2366" x="1.21387" y="1.64758" width="20.1631" height="20.1737" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_648_2366"/>
+</filter>
+</defs>
+</svg>

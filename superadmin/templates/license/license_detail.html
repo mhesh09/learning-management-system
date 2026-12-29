@@ -1,0 +1,680 @@
+{%extends 'base.html'%} {%load static%} {%block title%} License Detail {%endblock%}
+{%block content %}
+
+<div class="d-flex flex-column flex-lg-row">
+									<!--begin::Content-->
+									<div class="flex-lg-row-fluid me-lg-15 order-2 order-lg-1 mb-10 mb-lg-0">
+										<!--begin::Card-->
+										<div class="card card-flush pt-3 mb-5 mb-xl-10">
+											<!--begin::Card header-->
+											<div class="card-header">
+												<!--begin::Card title-->
+												<div class="card-title">
+													<h2 class="fw-bolder">License Details</h2>
+												</div>
+												<!--begin::Card title-->
+												<!--begin::Card toolbar-->
+												<div class="card-toolbar" >
+
+
+												{% comment %} Uncomment for enabling import license within a existing license {% endcomment %}
+												{% comment %} 													
+												<button type="button"  class="btn btn-primary align-self-center" style="margin-right:5px;"  data-bs-toggle="modal" data-bs-target="#kt_modal_stacked_3">
+                                                Import Student
+                                                </button> {% endcomment %}
+
+												{% if object.license_status == 'active' %}
+												<a onclick="deactivate({{object.pk}},'{% url "license:deactivate_license" object.id %}','{{object.license_title}}',)" class="btn btn-danger" style="margin-right:5px;" id="obj-{{object.id}}"
+                      							>Deactivate</a>
+												{% else %}
+												<a onclick="activate({{object.pk}},'{% url "license:activate_license" object.id %}','{{object.license_title}}',)" class="btn btn-success" style="margin-right:5px;" id="obj-{{object.id}}"
+                      							>Activate</a>
+												{% endif %}
+                                                <a href="#" class="btn btn-primary er fs-6 px-8 py-4"  style="margin-right:5px;" data-bs-toggle="modal" data-bs-target="#kt_modal_bidding">Add Subject</a>
+											<a href="#" class="btn btn-warning er fs-6 px-8 py-4" data-bs-toggle="modal" data-bs-target="#kt_modal_bidding_subject_yearly">Add Subject(Yearly)</a>	
+											</div>
+												<!--end::Card toolbar-->
+											</div>
+											<!--end::Card header-->
+											<!--begin::Card body-->
+											<div class="card-body pt-3">
+												<!--begin::Section-->
+												<div class="mb-10">
+													<!--begin::Title-->
+													<h5 class="mb-4">Details:</h5>
+													<!--end::Title-->
+													<!--begin::Details-->
+													<div class="d-flex flex-wrap py-5">
+														<!--begin::Row-->
+														<div class="flex-equal me-5">
+															<!--begin::Details-->
+															<table class="table fs-6 fw-bold gs-0 gy-2 gx-2 m-0">
+																<!--begin::Row-->
+																<tbody>
+																	<tr>
+																	<td class="text-gray-400 min-w-175px w-175px">Status:</td>
+																	<td class="text-gray-800 min-w-200px">
+																		{% if object.license_status == 'pending' %}
+																		<span class="badge badge-light-danger">{{object.license_status}}</span>
+																		{% elif object.license_status == 'active' %}
+																		<span class="badge badge-light-success">{{object.license_status}}</span>
+																		{% elif object.license_status == 'revoked' %}
+																		<span class="badge badge-light-danger">{{object.license_status}}</span>
+																		{% endif %}
+
+																	</td>
+																</tr>
+																	<tr>
+																	<td class="text-gray-400 min-w-175px w-175px">Start Date:</td>
+																	<td class="text-gray-800 min-w-200px">
+																	{{object.start_date}}
+																	</td>
+																</tr>
+																<!--end::Row-->
+																<!--begin::Row-->
+																<tr>
+																	<td class="text-gray-400">End Date:</td>
+																	<td class="text-gray-800">{{object.end_date}}</td>
+																</tr>
+																<!--end::Row-->
+
+																<!--begin::Row-->
+																<tr>
+																	<td class="text-gray-400">Institute:</td>
+																	<td class="text-gray-800">{{object.institute.registered_name}}</td>
+																</tr>
+																<!--end::Row-->
+															</tbody></table>
+															<!--end::Details-->
+														</div>
+														<!--end::Row-->
+														<!--begin::Row-->
+														<div class="flex-equal">
+															<!--begin::Details-->
+															<table class="table fs-6 fw-bold gs-0 gy-2 gx-2 m-0">
+																<!--begin::Row-->
+																<tbody><tr>
+																	<td class="text-gray-400 min-w-175px w-175px">Subscribed Product:</td>
+																	<td class="text-gray-800 min-w-200px">
+																		<a href="#" class="text-gray-800 text-hover-primary">{{object.license_title}}</a>
+																	</td>
+																</tr>
+																<!--end::Row-->
+																<!--begin::Row-->
+																<tr>
+																	<td class="text-gray-400">Number of subscriptions:</td>
+																	<td class="text-gray-800">{{object.get_total}}</td>
+																</tr>
+																<!--end::Row-->
+																<!--begin::Row-->
+                                                                    <!-- <tr>
+                                                                        <td class="text-gray-400">Billing method:</td>
+                                                                        <td class="text-gray-800">Annually</td>
+                                                                    </tr> -->
+																<!--end::Row-->					
+															</tbody></table>
+															<!--end::Details-->
+														</div>
+														<!--end::Row-->
+													</div>
+													<!--end::Row-->
+												</div>
+												<!--end::Section-->
+												<!--begin::Section-->
+												<div class="mb-0">
+													<!--begin::Title-->
+													<h5 class="mb-4">Subject:</h5>
+													<!--end::Title-->
+													<!--begin::Product table-->
+													<div class="table-responsive">
+														<!--begin::Table-->
+														<table class="table align-middle table-row-dashed fs-6 gy-4 mb-0">
+															<!--begin::Table head-->
+															<thead>
+																<!--begin::Table row-->
+																<tr class="border-bottom border-gray-200 text-start text-gray-400 fw-bolder fs-7 text-uppercase gs-0">								
+																	<th class="min-w-125px">Subject</th>
+																	<th class="min-w-125px">Status</th>																	
+																	<th class="min-w-125px">Number of teachers</th>                                                            
+																	<th class="text-end min-w-70px">Actions</th>
+																</tr>
+																<!--end::Table row-->
+															</thead>
+															<!--end::Table head-->
+															<!--begin::Table body-->
+															<tbody class="fw-bold text-gray-800">
+                                                                {% for license in object.license_subject.all %}
+																<tr>																	
+																	<td>
+                                                                        
+																		<span class="badge badge-light-danger">{{license.subject}}</span>
+                                                                        
+																	</td>
+                                                                    <td>
+																		{% if license.license_status == 'active' %}
+																		<span class="badge badge-light-success">{{license.license_status}}</span>
+																		{% else %}
+																		<span class="badge badge-light-danger">{{license.license_status}}</span>
+
+
+																		{% endif %}
+																	</td>																	
+																	<td>{{license.number_of_teachers}}</td>															
+
+																	<td class="text-end">
+																		<!--begin::Action-->
+																		<a href="#" class="btn btn-icon btn-active-light-primary w-30px h-30px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+																			<!--begin::Svg Icon | path: icons/duotune/general/gen019.svg-->
+																			<span class="svg-icon svg-icon-3">
+																				<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+																					<path d="M17.5 11H6.5C4 11 2 9 2 6.5C2 4 4 2 6.5 2H17.5C20 2 22 4 22 6.5C22 9 20 11 17.5 11ZM15 6.5C15 7.9 16.1 9 17.5 9C18.9 9 20 7.9 20 6.5C20 5.1 18.9 4 17.5 4C16.1 4 15 5.1 15 6.5Z" fill="black"></path>
+																					<path opacity="0.3" d="M17.5 22H6.5C4 22 2 20 2 17.5C2 15 4 13 6.5 13H17.5C20 13 22 15 22 17.5C22 20 20 22 17.5 22ZM4 17.5C4 18.9 5.1 20 6.5 20C7.9 20 9 18.9 9 17.5C9 16.1 7.9 15 6.5 15C5.1 15 4 16.1 4 17.5Z" fill="black"></path>
+																				</svg>
+																			</span>
+																			<!--end::Svg Icon-->
+																		</a>
+																		<!--begin::Menu-->
+																		<div class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-bold fs-6 w-200px py-4" data-kt-menu="true">
+																			<!--begin::Menu item-->
+																			<div class="menu-item px-3">
+																				 {% if license.license_status == 'active' %}
+																				<a href="{% url 'license:revoke_license_course' license.id %}?ins_id={{institute_id}}&license_id={{license_id}}" class="menu-link px-3">Revoke</a>
+																				{% else %}
+																				<a href="{% url 'license:activate_license_course' license.id %}?ins_id={{institute_id}}&license_id={{license_id}}" class="menu-link px-3">Activate</a>
+																				{% endif %}
+																				<a href="#" class="menu-link px-3" data-bs-toggle="modal" data-bs-target="#kt_modal_update" data-license-id="{{license.id}}" >Update</a>
+																				<a onclick="remove({{license.id}},'{% url "license:license_course_delete" %}','{{object.subject}}',)" class="menu-link px-3" id="obj"
+                    															data-kt-customer-table-filter="delete_row">Delete</a>
+																				
+																			</div>
+																			<!--end::Menu item-->
+
+																		</div>
+																		<!--end::Menu-->
+																		<!--end::Action-->
+																	</td>
+																</tr>
+                                                                {% endfor %}
+
+															</tbody>
+															<!--end::Table body-->
+														</table>
+														<!--end::Table-->
+													</div>
+													<!--end::Product table-->
+												</div>
+												<!--end::Section-->
+											</div>
+											<!--end::Card body-->
+										</div>
+										<!--end::Card-->
+
+
+									</div>
+									<!--end::Content-->
+
+								</div>
+
+
+            <div class="modal fade" id="kt_modal_bidding" tabindex="-1" aria-hidden="true">
+			<!--begin::Modal dialog-->
+			<div class="modal-dialog modal-dialog-centered mw-650px">
+				<!--begin::Modal content-->
+				<div class="modal-content rounded">
+					<!--begin::Modal header-->
+					<div class="modal-header pb-0 border-0 justify-content-end">
+						<!--begin::Close-->
+						<div class="btn btn-sm btn-icon btn-active-color-primary" data-kt-modal-action-type="close">
+							<!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+							{% comment %} <span class="svg-icon svg-icon-1">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+									<rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="currentColor" />
+									<rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="currentColor" />
+								</svg>
+							</span> {% endcomment %}
+
+							<button type="button" class="btn-close" data-bs-dismiss="modal"  aria-label="Close"></button>
+
+							<!--end::Svg Icon-->
+						</div>
+						<!--end::Close-->
+					</div>
+					<!--begin::Modal header-->
+					<!--begin::Modal body-->
+					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
+						<!--begin:Form-->
+						<form id="kt_modal_bidding_form" class="form" action="{% url 'license:license_course_create' object.pk %}" method="POST">
+                            {% csrf_token %}
+							<!--begin::Heading-->
+							<div class="mb-13 text-center">
+								<!--begin::Title-->
+								<h1 class="mb-3">Select Subject</h1>
+								<!--end::Title-->
+								<!--begin::Description-->
+								<div class="text-muted fw-bold fs-5">Please fill in the info for the subject</div>
+								<!--end::Description-->
+							</div>
+							<!--end::Heading-->
+							<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8 fv-row">
+								<!--begin::Label-->
+								<label class="d-flex align-items-center fs-6 fw-bold mb-2">
+									<span class="required">Subject Type</span>
+									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="Specify the type of subject to license."></i>
+								</label>
+								<!--end::Label-->
+								<!--begin::Bid options-->
+                                {{course_form.type}}
+								<div class="d-flex flex-stack gap-5 mb-3">
+                                    <button style="padding:15px 0px; margin:15px 0px" class="btn btn-info w-100" onclick="select('course')" id="course_button" type="button">Subject</button> 
+								</div>
+                                <!--end::Input group-->
+							<!--begin::Input group-->
+                            <div class="row g-9 mb-8" data-select2-id="select2-data-117-w9q4">
+
+
+                            <div class="fv-row">
+								<!--begin::Label-->
+                                <div id="bundle_div" class="col-md-12" style="display:none">
+								<label class="d-flex align-items-center fs-6 fw-bold mb-2">
+									<span class="required">Course Bundle</span>
+									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="Select the bundle."></i>
+								</label>
+								<!--end::Label-->
+								<!--begin::Select2-->
+								{{course_form.bundle}}
+                                </div>
+								
+
+								<div id="bundle_div" class="col-md-12" >
+									<label class="d-flex align-items-center fs-6 fw-bold mb-2">
+										<span class="required">Class Room</span>
+										<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="Select the bundle."></i>
+									</label>
+									<!--end::Label-->
+									<!--begin::Select2-->
+									{{course_form.classroom}}
+									</div>
+								
+									<br/>
+								
+
+                                <div id="course_div" class="col-md-12" >
+                                    <label class="d-flex align-items-center fs-6 fw-bold mb-2">
+									<span class="required">Subject</span>
+									<i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="Select the course."></i>
+								</label>
+								<!--end::Label-->
+								<!--begin::Select2-->
+
+								{{course_form.subject}}
+                                    </div>
+								<!--end::Select2-->
+							</div>
+								
+								
+                                </div>
+
+							</div>
+
+                                <div class="row g-9 mb-8" data-select2-id="select2-data-117-w9q4">
+								<!--begin::Col-->
+								<div class="col-md-4 fv-row fv-plugins-icon-container" data-select2-id="select2-data-116-hgqy">
+									<label class="required fs-6 fw-bold mb-2">Number of teachers</label>
+																{{course_form.number_of_teachers}}
+
+								<div class="fv-plugins-message-container invalid-feedback"></div></div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-5 fv-row">
+									
+									<!--begin::Input-->
+									
+                                </div>        
+								<!--end::Col-->
+							</div>
+
+							<!--end::Input group-->
+
+							<!--begin::Actions-->
+							<div class="text-center">
+								<button type="button" class="btn btn-primary" data-bs-dismiss="modal"  aria-label="Close">Cancel</button>
+
+								<button type="submit" class="btn btn-primary" data-kt-modal-action-type="submit">
+									<span class="indicator-label">Submit</span>
+									<span class="indicator-progress">Please wait...
+									<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+								</button>
+							</div>
+							<!--end::Actions-->
+						</form>
+						<!--end:Form-->
+					</div>
+					<!--end::Modal body-->
+				</div>
+				<!--end::Modal content-->
+			</div>
+			{% comment %} .then((result) => {
+              const newButtonHtml = '<a onclick="deactivate({{object.pk}},\'{% url "deactivate_license" %}\',\'{{object.license_title}}\',)" class="btn btn-success" style="margin-right:5px;" id="obj-{{object.id}}">Activate</a>'
+              $("#" + item_to_remove + pk ).html(newButtonHtml);
+            }); {% endcomment %}
+			<!--end::Modal dialog-->
+		</div>
+
+
+		<div class="modal fade" tabindex="-1" id="kt_modal_bidding_subject_yearly">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h3 class="modal-title">Add Subject Yearly</h3>
+
+						<!--begin::Close-->
+						<div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal" aria-label="Close">
+							<i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span class="path2"></span></i>
+						</div>
+						<!--end::Close-->
+					</div>
+					<form id="kt_modal_bidding_form" class="form" action="{% url 'license:license_course_create_yearly' object.pk %}" method="POST">
+                            {% csrf_token %}
+					<div class="modal-body">
+						<div class="input-group input-group-solid mb-5">
+							<span class="input-group-text" id="year-addon">Year</span>
+							<select class="form-control" aria-label="Year" name="subjectYear"  aria-describedby="year-addon">
+								<option value="1st YEAR" disabled selected>Select Year</option>
+								<option value="1st YEAR">1st Year</option>
+								<option value="2nd YEAR">2nd Year</option>
+								<option value="3rd YEAR">3rd Year</option>
+								<option value="4rd YEAR">4th Year</option>
+								<option value="5th YEAR">5th Year</option>
+							</select>
+						</div>
+
+						<div class="input-group input-group-solid mb-5">
+							<span class="input-group-text" id="year-addon">Class</span>
+							<select class="form-control" aria-label="Year" name="classroom"  aria-describedby="year-addon">
+								<option value="1" disabled selected>Select Class</option>
+								<script>
+									for(let i=1; i<=10; i++){
+									document.write(`<option value="${i}">${i}</option>`);
+								}
+								</script>
+							</select>
+						</div>
+					
+						<div class="input-group input-group-solid mb-5">
+								<span class="input-group-text" id="basic-addon1">T</span>
+								<input type="text" class="form-control" placeholder="No of Teachers" name="no_of_teachers" aria-label="No of Teachers" aria-describedby="basic-addon1"/>
+							</div>
+					</div>
+
+					<div class="modal-footer">
+						<button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+						<button type="submit" class="btn btn-primary">Submit</button>
+					</div>
+				</form>
+				</div>
+			</div>
+		</div>
+
+
+
+
+		<div class="modal fade" id="kt_modal_update" tabindex="-1" aria-hidden="true">
+			<!--begin::Modal dialog-->
+			<div class="modal-dialog modal-dialog-centered mw-650px">
+				<!--begin::Modal content-->
+				<div class="modal-content rounded">
+					<!--begin::Modal header-->
+					<div class="modal-header pb-0 border-0 justify-content-end">
+						<!--begin::Close-->
+						<div class="btn btn-sm btn-icon btn-active-color-primary" data-kt-modal-action-type="close">
+							<!--begin::Svg Icon | path: icons/duotune/arrows/arr061.svg-->
+							{% comment %} <span class="svg-icon svg-icon-1">
+								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+									<rect opacity="0.5" x="6" y="17.3137" width="16" height="2" rx="1" transform="rotate(-45 6 17.3137)" fill="currentColor" />
+									<rect x="7.41422" y="6" width="16" height="2" rx="1" transform="rotate(45 7.41422 6)" fill="currentColor" />
+								</svg>
+							</span> {% endcomment %}
+
+							<button type="button" class="btn-close" data-bs-dismiss="modal"  aria-label="Close"></button>
+
+							<!--end::Svg Icon-->
+						</div>
+						<!--end::Close-->
+					</div>
+					<!--begin::Modal header-->
+					<!--begin::Modal body-->
+					<div class="modal-body scroll-y px-10 px-lg-15 pt-0 pb-15">
+						<!--begin:Form-->
+						<form id="kt_modal_update_form" class="form" action="{% url 'license:license_course_update' object.pk %}" method="POST">
+                            {% csrf_token %}
+							<!--begin::Heading-->
+							<div class="mb-13 text-center">
+								<!--begin::Title-->
+								<h1 class="mb-3">Update Teacher</h1>								
+							</div>
+							<!--end::Heading-->
+							<!--begin::Input group-->
+							<div class="d-flex flex-column mb-8 fv-row">
+								<input type="hidden" name="license_id" id="modal-license-id">
+								<!--begin::Label-->						
+							
+							</div>
+
+                                <div class="row g-9 mb-8" data-select2-id="select2-data-117-w9q4">
+								<!--begin::Col-->
+								<div class="col-md-4 fv-row fv-plugins-icon-container" data-select2-id="select2-data-116-hgqy">
+									<label class="required fs-6 fw-bold mb-2">Number of teachers</label>
+																{{course_form.number_of_teachers}}
+
+								<div class="fv-plugins-message-container invalid-feedback"></div></div>
+								<!--end::Col-->
+								<!--begin::Col-->
+								<div class="col-md-5 fv-row">
+									
+									<!--begin::Input-->
+									
+                                </div>        
+								<!--end::Col-->
+							</div>
+
+							<!--end::Input group-->
+
+							<!--begin::Actions-->
+							<div class="text-center">
+								<button type="button" class="btn btn-primary" data-bs-dismiss="modal"  aria-label="Close">Cancel</button>
+
+								<button type="submit" class="btn btn-primary" data-kt-modal-action-type="submit">
+									<span class="indicator-label">Submit</span>
+									<span class="indicator-progress">Please wait...
+									<span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+								</button>
+							</div>
+							<!--end::Actions-->
+						</form>
+						<!--end:Form-->
+					</div>
+					<!--end::Modal body-->
+				</div>
+				<!--end::Modal content-->
+			</div>
+			{% comment %} .then((result) => {
+              const newButtonHtml = '<a onclick="deactivate({{object.pk}},\'{% url "deactivate_license" %}\',\'{{object.license_title}}\',)" class="btn btn-success" style="margin-right:5px;" id="obj-{{object.id}}">Activate</a>'
+              $("#" + item_to_remove + pk ).html(newButtonHtml);
+            }); {% endcomment %}
+			<!--end::Modal dialog-->
+		</div>
+
+<script>
+    type = document.getElementById("id_type")
+    type.style.display = "none"
+    bundle = document.getElementById("bundle_div")
+    course = document.getElementById("course_div")
+    bundle_button = document.getElementById("bundle_button")
+    course_button = document.getElementById("course_button")
+
+    function select(value){
+        if(value == "bundle"){
+            bundle.style.display = "block";
+            course.style.display = "none";
+            type.options[2].selected = true;
+            bundle_button.style.background = "#009ef7";
+            course_button.style.color = "white"
+            course_button.style.background = "grey";
+            bundle_button.style.color = "white"
+
+        }
+        else if(value == "course"){
+            bundle.style.display = "none";
+            course.style.display = "block";
+            type.options[1].selected = true;
+            bundle_button.style.background = "grey";
+            bundle_button.style.color = "white"
+            course_button.style.background = "#009ef7";
+            course_button.style.color = "white"
+        }
+    }
+
+	function deactivate(pk, url, name = "the item",item_to_remove="obj-") {
+        Swal.fire({
+          html: `Are you sure you want Deactivate license- ${name}?`,
+          icon: "warning",
+          buttonsStyling: false,
+          showCancelButton: true,
+          confirmButtonText: "Yes, Deactivate!",
+          cancelButtonText: "No, cancel",
+          customClass: {
+            confirmButton: "btn btn-danger",
+            cancelButton: "btn btn-default",
+          },
+        }).then((result) => {
+          if (result.isConfirmed) {
+            $.ajax({
+              url: url,
+              data: {
+                pk: pk,
+              },
+              dataType: "json",
+              success: function (data) {
+                if (data.deactivated) {
+                  Swal.fire({
+                    text: "License Deactivated Successfully",
+                    icon: "success",
+                    buttonsStyling: false,
+                    confirmButtonText: "Ok, got it!",
+                    customClass: {
+                      confirmButton: "btn btn-primary",
+                    },
+                  }).then(
+					(result) => {
+						location.reload()
+					}
+				  )
+				  
+                }
+              },
+            });
+          }
+        });
+      }
+	
+
+	function activate(pk, url, name = "the item",item_to_remove="obj-") {
+        Swal.fire({
+          html: `Are you sure you want Activate license- ${name}?`,
+          icon: "warning",
+          buttonsStyling: false,
+          showCancelButton: true,
+          confirmButtonText: "Yes, Activate!",
+          cancelButtonText: "No, cancel",
+          customClass: {
+            confirmButton: "btn btn-success",
+            cancelButton: "btn btn-default",
+          },
+        }).then((result) => {
+          if (result.isConfirmed) {
+            $.ajax({
+              url: url,
+              data: {
+                pk: pk,
+              },
+              dataType: "json",
+              success: function (data) {
+                if (data.activated) {
+                  Swal.fire({
+                    text: "License Activated Successfully",
+                    icon: "success",
+                    buttonsStyling: false,
+                    confirmButtonText: "Ok, got it!",
+                    customClass: {
+                      confirmButton: "btn btn-primary",
+                    },
+                  }).then(
+					(result) => {
+						location.reload()
+					}
+				  )
+				  
+                }
+              },
+            });
+          }
+        });
+      }
+    document.getElementById("id_number_of_students").addEventListener("change", calculateTotal);
+    document.getElementById("id_price_per_student").addEventListener("change", calculateTotal);
+    document.getElementById("id_number_of_teachers").addEventListener("change", calculateTotal);
+    document.getElementById("id_price_per_teacher").addEventListener("change", calculateTotal);
+
+    function calculateTotal(){
+        number_of_student = document.getElementById("id_number_of_students").value;
+        price_per_student = document.getElementById("id_price_per_student").value;
+
+        studentTotal = number_of_student * price_per_student;
+        document.getElementById("studentTotal").value = "NPR " +studentTotal;
+
+        number_of_teachers = document.getElementById("id_number_of_teachers").value;
+        price_per_teacher = document.getElementById("id_price_per_teacher").value;
+
+        teacherTotal = number_of_teachers * price_per_teacher;
+        document.getElementById("teacherTotal").value = "NPR " + teacherTotal;
+
+        document.getElementById("totalPrice").innerHTML = "NPR " + (studentTotal + teacherTotal);
+    }
+
+
+</script>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		const classroomSelect = document.getElementById('id_classroom');
+		const subjectSelect = document.getElementById('id_subject');
+
+		classroomSelect.addEventListener('change', function () {
+			const classroom = this.value;
+
+			fetch(`/ajax/load-subjects/?classroom=${classroom}`)
+				.then(response => response.json())
+				.then(data => {
+					subjectSelect.innerHTML = '';
+					data.forEach(subject => {
+						const option = new Option(subject.name, subject.id);
+						subjectSelect.add(option);
+					});
+				});
+		});
+	});
+</script>
+
+<script>
+	const editSubjectModal = document.getElementById('kt_modal_update');
+	editSubjectModal.addEventListener('show.bs.modal', function (event) {
+	  const button = event.relatedTarget;
+  
+	  const licenseId = button.getAttribute('data-license-id');
+  
+	  document.getElementById('modal-license-id').value = licenseId;
+	});
+  </script>
+
+{% endblock %}

@@ -1,0 +1,466 @@
+{%extends 'base.html'%}
+{% load tz %}
+{% block pagetitle %} Feedback List {% endblock %}
+{% block home %}{% url 'marketing:news_letter_list' %}{% endblock %}
+{% block title %} Feedback List {% endblock %}
+{% block head_css %}
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+{% endblock %}
+{% block content %}
+<div class="card">
+    <!--begin::Card head-->
+    <div class="card-header card-header-stretch">
+        <!--begin::Title-->
+        <div class="card-title d-flex align-items-center">
+            <i class="ki-outline ki-calendar-8 fs-1 text-primary me-3 lh-0"></i>
+            {% comment %} <h3 class="fw-bold m-0 text-gray-800">Jan 23, 2023</h3> {% endcomment %}
+        </div>
+        <!--end::Title-->
+        <!--begin::Toolbar-->
+        <div class="card-toolbar m-0">
+            <!--begin::Tab nav-->
+            <ul class="nav nav-tabs nav-line-tabs nav-stretch fs-6 border-0 fw-bold" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <a id="kt_activity_today_tab" class="nav-link justify-content-center text-active-gray-800 active" data-bs-toggle="tab" role="tab" href="#kt_activity_today">Today</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a id="kt_activity_week_tab" class="nav-link justify-content-center text-active-gray-800" data-bs-toggle="tab" role="tab" href="#kt_activity_week">Last Week</a>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <a id="kt_activity_month_tab" class="nav-link justify-content-center text-active-gray-800" data-bs-toggle="tab" role="tab" href="#kt_activity_month">Three Month</a>
+                </li>
+            </ul>
+            <!--end::Tab nav-->
+        </div>
+        <!--end::Toolbar-->
+    </div>
+    <!--end::Card head-->
+    <!--begin::Card body-->
+    <div class="card-body">
+        <!--begin::Tab Content-->
+        <div class="tab-content">
+            <!--begin::Tab panel-->
+            <div id="kt_activity_today" class="card-body p-0 tab-pane fade show active" role="tabpanel" aria-labelledby="kt_activity_today_tab">
+                <!--begin::Timeline-->
+                <div class="timeline" id="feedback-container">
+                    
+                </div>
+                <!--end::Timeline-->
+
+                <!--begin::Feeds widget 4, 5 load more-->
+                <button class="btn btn-primary w-100 text-center" id="load-more">
+                    <span class="indicator-label">More Feeds</span>
+                    <span class="indicator-progress">Loading...
+                    <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                </button>
+                <!--end::Feeds widget 4, 5 load more-->
+
+
+            </div>
+            <!--end::Tab panel--> 
+
+             
+
+             <!--begin::Tab panel-->
+            <div id="kt_activity_week" class="card-body p-0 tab-pane fade show" role="tabpanel" aria-labelledby="kt_activity_week_tab">
+                <!--begin::Timeline-->
+                <div class="timeline" id="feedback-container-week">
+                    Weekly :
+                    <br/>
+                </div>
+                <!--end::Timeline-->
+
+                <!--begin::Feeds widget 4, 5 load more-->
+                <button class="btn btn-primary w-100 text-center" id="load-more-week">
+                    <span class="indicator-label">More Feeds</span>
+                    <span class="indicator-progress">Loading...
+                    <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                </button>
+                <!--end::Feeds widget 4, 5 load more-->
+
+
+            </div>
+            <!--end::Tab panel--> 
+
+            <!--begin::Tab panel-->
+            <div id="kt_activity_month" class="card-body p-0 tab-pane fade show " role="tabpanel" aria-labelledby="kt_activity_month_tab">
+                <!--begin::Timeline-->
+                <div class="timeline" id="feedback-container-month">
+                    Monthly :
+                    <br/>
+                </div>
+                <!--end::Timeline-->
+
+                <!--begin::Feeds widget 4, 5 load more-->
+                <button class="btn btn-primary w-100 text-center" id="load-more-month">
+                    <span class="indicator-label">More Feeds</span>
+                    <span class="indicator-progress">Loading...
+                    <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                </button>
+                <!--end::Feeds widget 4, 5 load more-->
+
+
+            </div>
+            <!--end::Tab panel--> 
+
+
+        </div>
+        <!--end::Tab Content-->
+
+        
+    </div>
+    <!--end::Card body-->
+</div>
+<br/>
+
+<script>
+let todaypage = 1;
+let weekpage = 1;
+let monthpage = 1;
+
+function getCSRFToken() {
+     return document.cookie
+        .split('; ')
+        .find(row => row.startsWith('csrftoken='))
+        ?.split('=')[1];
+}
+
+function loadFeedback(duration="today",page=1) {
+    $.ajax({
+    url: "/gobal/feedback/retrieve/",
+    method: "POST",
+    contentType: "application/json",
+    headers: {
+        "X-CSRFToken": getCSRFToken()
+    },
+    data: JSON.stringify({
+        page: page,
+        duration: duration,
+    }),
+    success: function(res) {
+        console.log(res.data);
+
+        res.data.forEach(fb => {
+
+            const userImage = fb.user_image
+            ? `<img src="${fb.user_image}" alt="image" />`
+            : `<img class="w-70px h-70px w-lg-70px h-lg-70px"
+                src="https://ui-avatars.com/api/?name=${fb.user_name}&background=0D8ABC&color=fff"
+                alt="image">`;
+
+
+
+            if(duration == 'weekly'){
+                $("#feedback-container-week").append(`
+                    <div class="timeline-item">
+                        <!--begin::Timeline line-->
+                        <div class="timeline-line w-40px"></div>
+                        <!--end::Timeline line-->
+                        <!--begin::Timeline icon-->
+                        <div class="timeline-icon symbol symbol-circle symbol-40px me-4">
+                            <div class="symbol-label bg-light">
+                                <i class="ki-outline ki-message-text-2 fs-2 text-gray-500"></i>
+                            </div>
+                        </div>
+                        <!--end::Timeline icon-->
+                        <!--begin::Timeline content-->
+                        <div class="timeline-content mb-10 mt-n1">
+                            <!--begin::Timeline heading-->
+                            <div class="pe-3 mb-5">
+                                <!--begin::Title-->
+                                <div class="fs-5 fw-semibold mb-2">
+                                ${
+                                    fb.target_type === "SchoolAdmin"
+                                    ? `Feedback from SchoolAdmin`
+                                    : `${fb.target_type}: Feedback for a subject name- ${fb.subject_name} of class-${fb.classroom}`
+                                }
+                                </div>
+                                <!--end::Title-->
+                                <!--begin::Description-->
+                                <div class="d-flex align-items-center mt-1 fs-6">
+                                    <!--begin::Info-->
+                                    <div class="text-muted me-2 fs-7">Created at ${fb.created_at}</div>
+                                    <!--end::Info-->
+                                </div>
+                                <!--end::Description-->
+                            </div>
+                            <!--end::Timeline heading-->
+                            <!--begin::Timeline details-->
+                            <div class="overflow-auto pb-5">
+                                <!--begin::Feeds Widget 2-->
+											<div class="card mb-5 mb-xxl-8">
+												<!--begin::Body-->
+												<div class="card-body pb-0">
+													<!--begin::Header-->
+													<div class="d-flex align-items-center mb-5">
+														<!--begin::User-->
+														<div class="d-flex align-items-center flex-grow-1">
+															<!--begin::Avatar-->
+															<div class="symbol symbol-45px me-5">
+																${userImage}										
+															</div>
+															<!--end::Avatar-->
+															<!--begin::Info-->
+															<div class="d-flex flex-column">
+																<a href="#" class="text-gray-900 text-hover-primary fs-6 fw-bold">${fb.user_name}</a>
+																<span class="text-gray-400 fw-bold">
+                                                                ${
+                                                                fb.target_type === "SchoolAdmin"
+                                                                ? `SchoolAdmin`
+                                                                : `${fb.target_type}: ${fb.subject_name},class-${fb.classroom}`
+                                                                }
+                                                                </span>
+															</div>
+															<!--end::Info-->
+														</div>
+														<!--end::User-->														
+													</div>
+													<!--end::Header-->
+													<!--begin::Post-->
+													<div class="mb-5">
+														<!--begin::Text-->
+														<p class="text-gray-800 fw-normal mb-5">${fb.comment} </p>
+														<!--end::Text-->														
+													</div>
+													<!--end::Post-->													
+												</div>
+												<!--end::Body-->
+											</div>
+											<!--end::Feeds Widget 2-->
+                            </div>
+                            <!--end::Timeline details-->
+                        </div>
+                        <!--end::Timeline content-->
+                    </div>
+            `);
+            }else if (duration == 'three_monthly'){
+                $("#feedback-container-month").append(`
+                    <div class="timeline-item">
+                        <!--begin::Timeline line-->
+                        <div class="timeline-line w-40px"></div>
+                        <!--end::Timeline line-->
+                        <!--begin::Timeline icon-->
+                        <div class="timeline-icon symbol symbol-circle symbol-40px me-4">
+                            <div class="symbol-label bg-light">
+                                <i class="ki-outline ki-message-text-2 fs-2 text-gray-500"></i>
+                            </div>
+                        </div>
+                        <!--end::Timeline icon-->
+                        <!--begin::Timeline content-->
+                        <div class="timeline-content mb-10 mt-n1">
+                            <!--begin::Timeline heading-->
+                            <div class="pe-3 mb-5">
+                                <!--begin::Title-->
+                                <div class="fs-5 fw-semibold mb-2">
+                                ${
+                                    fb.target_type === "SchoolAdmin"
+                                    ? `Feedback from SchoolAdmin`
+                                    : `${fb.target_type}: Feedback for a subject name- ${fb.subject_name} of class-${fb.classroom}`
+                                }
+                                </div>
+                                <!--end::Title-->
+                                <!--begin::Description-->
+                                <div class="d-flex align-items-center mt-1 fs-6">
+                                    <!--begin::Info-->
+                                    <div class="text-muted me-2 fs-7">Created at ${fb.created_at}</div>
+                                    <!--end::Info-->
+                                </div>
+                                <!--end::Description-->
+                            </div>
+                            <!--end::Timeline heading-->
+                            <!--begin::Timeline details-->
+                            <div class="overflow-auto pb-5">
+                                <!--begin::Feeds Widget 2-->
+											<div class="card mb-5 mb-xxl-8">
+												<!--begin::Body-->
+												<div class="card-body pb-0">
+													<!--begin::Header-->
+													<div class="d-flex align-items-center mb-5">
+														<!--begin::User-->
+														<div class="d-flex align-items-center flex-grow-1">
+															<!--begin::Avatar-->
+															<div class="symbol symbol-45px me-5">
+																${userImage}										
+															</div>
+															<!--end::Avatar-->
+															<!--begin::Info-->
+															<div class="d-flex flex-column">
+																<a href="#" class="text-gray-900 text-hover-primary fs-6 fw-bold">${fb.user_name}</a>
+																<span class="text-gray-400 fw-bold">
+                                                                ${
+                                                                fb.target_type === "SchoolAdmin"
+                                                                ? `SchoolAdmin`
+                                                                : `${fb.target_type}: ${fb.subject_name},class-${fb.classroom}`
+                                                                }
+                                                                </span>
+															</div>
+															<!--end::Info-->
+														</div>
+														<!--end::User-->														
+													</div>
+													<!--end::Header-->
+													<!--begin::Post-->
+													<div class="mb-5">
+														<!--begin::Text-->
+														<p class="text-gray-800 fw-normal mb-5">${fb.comment} </p>
+														<!--end::Text-->														
+													</div>
+													<!--end::Post-->													
+												</div>
+												<!--end::Body-->
+											</div>
+											<!--end::Feeds Widget 2-->
+                            </div>
+                            <!--end::Timeline details-->
+                        </div>
+                        <!--end::Timeline content-->
+                    </div>
+            `);
+            }else{
+                $("#feedback-container").append(`
+                    <div class="timeline-item">
+                        <!--begin::Timeline line-->
+                        <div class="timeline-line w-40px"></div>
+                        <!--end::Timeline line-->
+                        <!--begin::Timeline icon-->
+                        <div class="timeline-icon symbol symbol-circle symbol-40px me-4">
+                            <div class="symbol-label bg-light">
+                                <i class="ki-outline ki-message-text-2 fs-2 text-gray-500"></i>
+                            </div>
+                        </div>
+                        <!--end::Timeline icon-->
+                        <!--begin::Timeline content-->
+                        <div class="timeline-content mb-10 mt-n1">
+                            <!--begin::Timeline heading-->
+                            <div class="pe-3 mb-5">
+                                <!--begin::Title-->
+                                <div class="fs-5 fw-semibold mb-2">
+                                ${
+                                    fb.target_type === "SchoolAdmin"
+                                    ? `Feedback from SchoolAdmin`
+                                    : `${fb.target_type}: Feedback for a subject name- ${fb.subject_name} of class-${fb.classroom}`
+                                }
+                                </div>
+                                <!--end::Title-->
+                                <!--begin::Description-->
+                                <div class="d-flex align-items-center mt-1 fs-6">
+                                    <!--begin::Info-->
+                                    <div class="text-muted me-2 fs-7">Created at ${fb.created_at}</div>
+                                    <!--end::Info-->
+                                </div>
+                                <!--end::Description-->
+                            </div>
+                            <!--end::Timeline heading-->
+                            <!--begin::Timeline details-->
+                            <div class="overflow-auto pb-5">
+                                <!--begin::Feeds Widget 2-->
+											<div class="card mb-5 mb-xxl-8">
+												<!--begin::Body-->
+												<div class="card-body pb-0">
+													<!--begin::Header-->
+													<div class="d-flex align-items-center mb-5">
+														<!--begin::User-->
+														<div class="d-flex align-items-center flex-grow-1">
+															<!--begin::Avatar-->
+															<div class="symbol symbol-45px me-5">
+																${userImage}										
+															</div>
+															<!--end::Avatar-->
+															<!--begin::Info-->
+															<div class="d-flex flex-column">
+																<a href="#" class="text-gray-900 text-hover-primary fs-6 fw-bold">${fb.user_name}</a>
+																<span class="text-gray-400 fw-bold">
+                                                                ${
+                                                                fb.target_type === "SchoolAdmin"
+                                                                ? `SchoolAdmin`
+                                                                : `${fb.target_type}: ${fb.subject_name},class-${fb.classroom}`
+                                                                }
+                                                                </span>
+															</div>
+															<!--end::Info-->
+														</div>
+														<!--end::User-->														
+													</div>
+													<!--end::Header-->
+													<!--begin::Post-->
+													<div class="mb-5">
+														<!--begin::Text-->
+														<p class="text-gray-800 fw-normal mb-5">${fb.comment} </p>
+														<!--end::Text-->														
+													</div>
+													<!--end::Post-->													
+												</div>
+												<!--end::Body-->
+											</div>
+											<!--end::Feeds Widget 2-->
+                            </div>
+                            <!--end::Timeline details-->
+                        </div>
+                        <!--end::Timeline content-->
+                    </div>
+            `);
+            }
+
+            
+        });
+
+        if (res.has_next) {
+            $("#load-more").show();
+            $('#load-more-week').show();
+            $('#load-more-month').show();
+        } else {
+            $("#load-more").hide();
+            $('#load-more-week').hide();
+            $('#load-more-month').hide();
+        }
+    },
+    error: function(xhr, status, errorThrown){
+        console.error('Status', status);
+        console.error('Error:', errorThrown);
+        console.error('Response:', xhr.responseText);
+    }
+});
+    
+}
+
+$(document).ready(function(){
+    // Initial load
+    loadFeedback();
+})
+
+// Load more button
+$("#load-more").on("click", function () {
+    todaypage += 1;
+    loadFeedback(duration="today",page=todaypage);
+});
+
+$("#load-more-week").on("click", function () {
+    weekpage += 1;
+    loadFeedback(duration="weekly",page=weekpage);
+});
+
+$("#load-more-month").on("click", function () {
+    monthpage += 1;
+    loadFeedback(duration="three_monthly",page=monthpage);
+});
+
+
+$("#kt_activity_week_tab").on("click",function(){
+   loadFeedback(duration="weekly")
+});
+
+$('#kt_activity_month_tab').on("click",function(){
+    loadFeedback(duration="three_monthly")
+})
+
+</script>
+
+
+
+{%endblock%}
+
+{% block script %}
+
+
+
+{% endblock %}

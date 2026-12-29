@@ -1,0 +1,13 @@
+#version: '3.1' #Compose file format version
+
+services:
+  web:            #web is service
+    build: .      # This web service use image that is build from docker file
+    ports:        #It binds the container and host machine to expose 8000 port.
+      - "8002:8000" #Left 8000 is exposed port
+    volumes:      # It tells to mount current directory (where compose.yml file is present)
+      - .:/app    # to container /app path.
+      - ./uploads:/app/uploads
+    env_file:     # It tells to read environmental variable from .env file: located within compose.yml
+      - .env      # This value is then passed to container for environmental value.
+ 

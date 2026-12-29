@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "jsx": "react-jsx",  // Enable React JSX support
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0"
+    // "types": ["vite/client","node"]  // Ensure Vite types are included for the client
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx","src/vite-env.d.ts"],
+  "exclude": ["node_modules"]
+}

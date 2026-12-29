@@ -1,0 +1,13 @@
+ <div class="symbol-group symbol-hover mb-9">
+    {%for user in users%}
+
+    {%include 'components/circle_avatar.html' with title=user.user.full_name image=user.image%}
+    {%endfor%}
+
+    {%if count >= 9%}
+    <a href="#" class="symbol symbol-35px symbol-circle" data-bs-toggle="modal" data-bs-target="#kt_modal_view_users">
+        <span class="symbol-label bg-dark text-gray-300 fs-8 fw-bolder">+{{count}}</span>
+    </a>
+    {%endif%}
+
+</div>

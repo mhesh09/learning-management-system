@@ -1,0 +1,24 @@
+#JoL-player-container {
+  width: 100% !important;
+  /* height: 00px !important; */
+}
+.ql-editor {
+  min-height: 150px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #bbb;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #aaa;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f5f5f5;
+}

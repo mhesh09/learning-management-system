@@ -1,0 +1,7 @@
+    <div class="symbol symbol-35px symbol-circle" data-bs-toggle="tooltip" title="{{title}}">
+        {%if image%}
+         <img alt="Pic" src="{{image}}" />
+         {%else%}
+        <span class="symbol-label bg-info text-inverse-info fw-bolder">{{title|slice:1}}</span>
+        {%endif%}
+    </div>

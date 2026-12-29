@@ -1,0 +1,11 @@
+<div class="d-flex align-items-center bg-light-{%if pk|divisibleby:2%}info{%else%}info{%endif%} rounded p-5 mb-7">
+    <!--begin::Title-->
+    <div class="flex-grow-1 me-2">
+        <a href="#" class="fw-bolder text-gray-800 text-hover-primary fs-6">{{title}}</a>
+        <span class="text-muted fw-bold d-block">{{subtitle}}</span>
+    </div>
+    <!--end::Title-->
+    <!--begin::Lable-->
+    <span class="fw-bolder text-{%if pk|divisibleby:2%}info{%else%}info{%endif%} py-1">{{trailing}}</span>
+    <!--end::Lable-->
+</div>
